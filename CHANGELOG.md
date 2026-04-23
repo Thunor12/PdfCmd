@@ -8,13 +8,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased]
 
 ### Added
-- Modern `src` package layout and `pyproject.toml` packaging metadata.
-- `pdfcmd` console script entrypoint and compatibility wrapper in `main.py`.
-- Test suite for merge, range validation, and CLI behavior.
-- Lint, format, and type-check configuration with `ruff` and `mypy`.
-- Benchmark script for merge/compress performance smoke checks.
-- GitHub Actions CI and release workflows.
+- Full Rust CLI implementation in `src/main.rs`.
+- Rust-native build and quality commands (`cargo fmt`, `cargo clippy`, `cargo test`).
+- Compression result reporting with exact byte and percentage delta.
+- Atomic output writes for compression operations.
+- Rust CI and release workflows.
 
 ### Changed
-- Migrated PDF dependency from `PyPDF2` to `pypdf`.
-- Improved CLI error handling and validation logic.
+- Replaced the Python implementation with a Rust implementation.
+- Migrated release/version source of truth from `pyproject.toml` to `Cargo.toml`.

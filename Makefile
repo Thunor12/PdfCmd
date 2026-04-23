@@ -1,21 +1,16 @@
-PYTHON ?= python
+.PHONY: fmt lint test build run
 
-.PHONY: lint format test typecheck build benchmark
+fmt:
+	cargo fmt
 
 lint:
-	$(PYTHON) -m ruff check src tests scripts
-
-format:
-	$(PYTHON) -m ruff format src tests scripts
+	cargo clippy --all-targets --all-features -- -D warnings
 
 test:
-	$(PYTHON) -m pytest
-
-typecheck:
-	$(PYTHON) -m mypy
+	cargo test
 
 build:
-	$(PYTHON) -m build
+	cargo build --release
 
-benchmark:
-	$(PYTHON) scripts/benchmark.py
+run:
+	cargo run -- $(ARGS)

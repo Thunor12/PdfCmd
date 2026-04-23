@@ -1,25 +1,23 @@
 # PdfCmd
 
-`PdfCmd` is a small command-line utility to merge PDF files and optionally compress the merged output.
+`PdfCmd` is a Rust command-line utility to merge PDF files and compress PDFs.
 
 ## Requirements
 
-- Python 3.10+
+- Rust toolchain (stable)
 
 ## Install
 
-### Development install
+### Build from source
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
+cargo build --release
 ```
 
-### Runtime-only install
+The binary will be available at:
 
 ```bash
-pip install .
+./target/release/pdfcmd
 ```
 
 ## Usage
@@ -54,25 +52,20 @@ Compress a single PDF and write to another file:
 pdfcmd -f input.pdf -o compressed.pdf --compress
 ```
 
-If compression fails, no file is written to the output path.
-
-Use the legacy entrypoint if needed:
-
-```bash
-python main.py -m a.pdf b.pdf -o merged.pdf
-```
+Compression prints exact byte delta and percent gain.
 
 ## Local quality checks
 
 ```bash
+make fmt
 make lint
 make test
-make typecheck
+make build
 ```
 
 ## Release flow
 
-- Bump version in `pyproject.toml`.
+- Bump version in `Cargo.toml`.
 - Add release notes to `CHANGELOG.md`.
 - Create and push a version tag (`vX.Y.Z`).
 - GitHub Actions validates the tag/version match and creates the release.

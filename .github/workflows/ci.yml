@@ -8,32 +8,25 @@ on:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.10", "3.11", "3.12"]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Format check
+        run: cargo fmt -- --check
 
       - name: Lint
-        run: python -m ruff check src tests scripts
-
-      - name: Type check
-        run: python -m mypy
+        run: cargo clippy --all-targets --all-features -- -D warnings
 
       - name: Test
-        run: python -m pytest
+        run: cargo test
 
-      - name: Build package
-        run: python -m build
+      - name: Build release binary
+        run: cargo build --release
