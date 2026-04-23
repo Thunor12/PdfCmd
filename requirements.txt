@@ -1,2 +1,1 @@
-PyPDF2
-result
+pypdf>=4.2,<5
